@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1E45" />
+      <stop offset="100%" stop-color="#050B18" />
+    </linearGradient>
+    <linearGradient id="orange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7A1A" />
+      <stop offset="100%" stop-color="#FF5500" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="10" y="10" width="492" height="492" rx="104" fill="none" stroke="#FF6B00" stroke-opacity="0.28" stroke-width="10" />
+  <!-- Geometric R (White) -->
+  <path fill="#FFFFFF" d="M92 126h98c44 0 74 26 74 66 0 28-14 50-38 60l44 82h-54l-38-74h-38v74H92V126zm48 42v52h46c19 0 30-10 30-26s-11-26-30-26h-46z" />
+  <!-- Geometric V (Brand Orange) -->
+  <path fill="url(#orange)" d="M272 126h54l44 134 44-134h52l-70 208h-54L272 126z" />
+  <!-- Signature Swoosh -->
+  <path fill="url(#orange)" d="M76 376c110 46 250 46 360-14-96 74-244 84-360 14z" />
+</svg>
