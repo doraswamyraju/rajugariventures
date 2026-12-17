@@ -25,7 +25,7 @@ import {
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
-  CLIENT_BRANDS_MARQUEE,
+  CLIENT_LOGOS_MARQUEE,
   CLIENT_WEBSITES,
   FLAGSHIP_ECOSYSTEMS,
   WebsiteProject,
@@ -270,9 +270,18 @@ const Home = () => {
                       {/* Simulated App Interface Canvas */}
                       <div className={`p-5 sm:p-6 bg-gradient-to-br ${activeApp.gradientClass} min-h-[270px] flex flex-col justify-between`}>
                         <div className="pr-0 sm:pr-28">
-                          <span className="inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full bg-black/50 border border-white/10 text-white/80 mb-3">
-                            {activeApp.category}
-                          </span>
+                          <div className="flex items-center gap-3 mb-4">
+                            <div className="w-12 h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-lg shrink-0">
+                              <img
+                                src={activeApp.logo}
+                                alt={activeApp.name}
+                                className="w-full h-full object-contain rounded-lg"
+                              />
+                            </div>
+                            <span className="inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full bg-black/50 border border-white/10 text-white/85">
+                              {activeApp.category}
+                            </span>
+                          </div>
                           <h3 className="text-2xl sm:text-3xl font-display font-bold uppercase text-white leading-tight mb-2">
                             {activeApp.name}
                           </h3>
@@ -305,12 +314,18 @@ const Home = () => {
                     <div className="hidden sm:flex flex-col justify-between w-40 h-60 rounded-[1.75rem] bg-[#0B101B] border-2 border-white/25 p-3 shadow-[0_20px_50px_rgba(0,0,0,0.85)] absolute -right-3 bottom-14">
                       <div>
                         <div className="w-10 h-1 rounded-full bg-white/20 mx-auto mb-3" />
-                        <div
-                          className="rounded-xl p-2.5 mb-2.5 text-black font-bold"
-                          style={{ backgroundColor: activeApp.accentHex }}
-                        >
-                          <p className="text-[9px] font-mono uppercase opacity-80">Mobile App</p>
-                          <p className="text-xs font-display uppercase truncate">{activeApp.shortName}</p>
+                        <div className="rounded-xl bg-white p-2 mb-2.5 flex items-center gap-2 shadow">
+                          <img
+                            src={activeApp.logo}
+                            alt={activeApp.shortName}
+                            className="w-8 h-8 object-contain rounded-md shrink-0"
+                          />
+                          <div className="min-w-0">
+                            <p className="text-[8px] font-mono uppercase text-slate-500">App</p>
+                            <p className="text-[11px] font-display font-bold text-slate-900 truncate">
+                              {activeApp.shortName}
+                            </p>
+                          </div>
                         </div>
                         <div className="space-y-1.5">
                           <div className="h-6 rounded-lg bg-white/10 px-2 flex items-center justify-between">
@@ -364,23 +379,43 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 2. EDGE-FADED CLIENT & PLATFORM TICKER */}
-      <section className="py-9 border-y border-white/10 bg-[#070A10] overflow-hidden select-none">
-        <div className="max-w-7xl mx-auto px-6 mb-4 text-center">
-          <p className="text-[11px] font-mono uppercase tracking-[0.28em] text-white/40">
-            Websites, Mobile Apps & Software Powered by Rajugari Ventures
+      {/* 2. EDGE-FADED CLIENT & PLATFORM LOGO TICKER */}
+      <section className="py-10 border-y border-white/10 bg-[#070A10] overflow-hidden select-none">
+        <div className="max-w-7xl mx-auto px-6 mb-5 text-center">
+          <p className="text-[11px] font-mono uppercase tracking-[0.28em] text-white/45">
+            Live Client Logos — Websites, Mobile Apps & Software Engineered by Us
           </p>
         </div>
         <div className="mask-x-fade flex whitespace-nowrap animate-marquee">
           {[...Array(2)].map((_, loopIdx) => (
-            <div key={loopIdx} className="flex items-center gap-12 px-6">
-              {CLIENT_BRANDS_MARQUEE.map((brand) => (
-                <div key={`${loopIdx}-${brand}`} className="flex items-center gap-12">
-                  <span className="text-xl md:text-2xl font-display font-bold uppercase tracking-tight text-white/30 hover:text-brand-orange transition-colors cursor-default">
-                    {brand}
+            <div key={loopIdx} className="flex items-center gap-5 px-3">
+              {CLIENT_LOGOS_MARQUEE.map((brand) => (
+                <a
+                  key={`${loopIdx}-${brand.name}`}
+                  href={brand.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-brand-orange/50 transition-all shrink-0 group"
+                >
+                  {brand.logo ? (
+                    <div className="h-9 min-w-9 max-w-[110px] rounded-xl bg-white px-2 py-1 flex items-center justify-center shadow-sm">
+                      <img
+                        src={brand.logo}
+                        alt={brand.name}
+                        className="h-full w-auto max-w-full object-contain"
+                      />
+                    </div>
+                  ) : (
+                    <div className="h-9 px-3 rounded-xl bg-slate-900 border border-cyan-400/40 flex items-center justify-center">
+                      <span className="font-display font-bold text-sm text-white">
+                        Rocksvel<span className="text-cyan-400">.</span>
+                      </span>
+                    </div>
+                  )}
+                  <span className="text-sm font-display font-semibold uppercase tracking-wide text-white/75 group-hover:text-brand-orange transition-colors">
+                    {brand.name}
                   </span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-brand-orange/60" />
-                </div>
+                </a>
               ))}
             </div>
           ))}
@@ -668,11 +703,12 @@ const Home = () => {
 
                     <div className="hidden sm:flex w-20 h-28 rounded-2xl bg-[#060911]/95 border border-white/25 p-2 flex-col justify-between shadow-2xl shrink-0">
                       <div className="w-6 h-0.5 rounded-full bg-white/30 mx-auto" />
-                      <div
-                        className="h-8 rounded-lg flex items-center justify-center text-[9px] font-mono font-bold text-black"
-                        style={{ backgroundColor: project.accentHex }}
-                      >
-                        APP
+                      <div className="h-12 rounded-xl bg-white p-1.5 flex items-center justify-center shadow">
+                        <img
+                          src={project.logo}
+                          alt={project.shortName}
+                          className="w-full h-full object-contain rounded-md"
+                        />
                       </div>
                       <div className="space-y-1">
                         <div className="h-1.5 rounded bg-white/15" />
@@ -754,14 +790,21 @@ const Home = () => {
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-4">
-                    <div className="flex items-center gap-3">
-                      <div
-                        className="w-10 h-10 rounded-xl flex items-center justify-center font-display font-bold text-sm text-black shrink-0"
-                        style={{ backgroundColor: site.accentHex }}
-                      >
-                        {site.initials}
-                      </div>
-                      <span className="text-[10px] font-mono uppercase tracking-widest text-white/65 bg-white/5 border border-white/10 px-2.5 py-1 rounded-full">
+                    <div className="flex items-center gap-3 min-w-0">
+                      {site.logo ? (
+                        <div className="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center shadow-md shrink-0">
+                          <img
+                            src={site.logo}
+                            alt={site.name}
+                            className="w-full h-full object-contain rounded-md"
+                          />
+                        </div>
+                      ) : (
+                        <div className="w-12 h-12 rounded-xl bg-[#0B1220] border border-cyan-400/40 flex items-center justify-center font-display font-bold text-sm text-white shrink-0">
+                          R<span className="text-cyan-400">.</span>
+                        </div>
+                      )}
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-white/70 bg-white/5 border border-white/10 px-2.5 py-1 rounded-full truncate">
                         {site.industry}
                       </span>
                     </div>
